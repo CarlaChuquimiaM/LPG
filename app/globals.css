@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* Colores de la App 1 (src/constants/theme.ts) */
+@theme inline {
+  --color-fondo: #fafcfa;
+  --color-verde: #087b49;
+  --color-verde-oscuro: #065c37;
+  --color-verde-suave: #d7e6cf;
+  --color-panel-verde: #e3eddd;
+  --color-dorado: #d6a64b;
+  --color-dorado-texto: #9a7326;
+  --color-texto: #12261b;
+  --color-texto-suave: #4b6556;
+  --font-sans: var(--font-outfit);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-fondo);
+  color: var(--color-texto);
+}

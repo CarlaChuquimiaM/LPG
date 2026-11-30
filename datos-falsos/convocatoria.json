@@ -1,0 +1,36 @@
+{
+  "estado": "conCupos",
+  "cuposTotal": 10,
+  "cuposDisponibles": 6,
+  "finca": "Finca San Ignacio",
+  "ubicacion": "Santa Cruz, Bolivia",
+  "mapa": { "latitud": -17.7833, "longitud": -63.1821 },
+  "sorteo": "Sorteo 12 nov",
+  "cierraEn": "Cierra en 5 días",
+  "exportacion": true,
+  "comisionConversion": "1 %",
+  "inviertes": "Bs 10.500",
+  "rendimiento": "8,9 %",
+  "plazo": "en unos 90 días",
+  "cobroEstimado": "≈ Bs 11.438",
+  "desglose": [
+    { "clave": "venta", "signo": "mas", "nombre": "Venta del ganado", "resumen": "≈ 400 kg", "tipo": "Se suma", "etiqueta": "Estimado", "monto": "≈ Bs 14.000" },
+    { "clave": "costos", "signo": "menos", "nombre": "Hotelería y costos", "resumen": "85 a 95 días", "tipo": "85 a 95 días", "etiqueta": "Total sin vacunas", "monto": "≈ Bs 2.160" },
+    { "clave": "comision", "signo": "menos", "nombre": "Comisión", "resumen": "30 %", "tipo": "Se resta", "etiqueta": "Estimado", "monto": "≈ Bs 402", "nota": "Solo si hay ganancia." },
+    { "clave": "cobro", "signo": "dolar", "nombre": "Cómo cobras", "resumen": "QR o USDT", "tipo": "Tu cobro", "etiqueta": "Cobro estimado", "monto": "≈ Bs 11.438" }
+  ],
+  "contacto": { "telefono": "+591 7000 0000", "whatsapp": "+591 7000 0000", "correo": "finca@ejemplo.bo" },
+  "garantia": "Bs 1.000",
+  "documentos": [
+    "Registro SENASAG",
+    "Habilitada para exportación",
+    "Ubicación de la finca",
+    "Veterinario acreditado",
+    "Plan de bioseguridad",
+    "Bienestar animal",
+    "Sanidad y antimicrobianos",
+    "Plan de emergencias"
+  ],
+  "razas": ["Nelore", "Brangus", "Brahman"],
+  "ganado": { "sexo": "Machos", "edad": "2 años", "peso": "300 → 400" }
+}
