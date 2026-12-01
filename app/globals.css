@@ -1,16 +1,30 @@
 @import "tailwindcss";
 
-/* Colores de la App 1 (src/constants/theme.ts) */
+/* Paleta del prototipo (DESIGN.md) */
 @theme inline {
   --color-fondo: #fafcfa;
   --color-verde: #087b49;
-  --color-verde-oscuro: #065c37;
+  --color-verde-oscuro: #103d2b;
   --color-verde-suave: #d7e6cf;
   --color-panel-verde: #e3eddd;
+  --color-acento: #18b968;
   --color-dorado: #d6a64b;
   --color-dorado-texto: #9a7326;
-  --color-texto: #12261b;
-  --color-texto-suave: #4b6556;
+  --color-texto: #103d2b;
+  --color-texto-suave: #2f4a3b;
+  --color-alerta: #b3261e;
+  --color-alerta-fondo: #fbe9e4;
+  --color-alerta-borde: #d95743;
+  /* Tonos de apoyo de la landing BovInvest */
+  --color-texto-tenue: #4b6556;
+  --color-chip: #dde8d5;
+  --color-crema: #f4ecd6;
+  --color-borde-tinte: #b9d8b0;
+  --color-linea: #e6efe1;
+  --color-linea-media: #c9dbbf;
+  --color-linea-oscura: #2b5a44;
+  --color-raza: #f1f6ec;
+  --color-raza-borde: #e1ecda;
   --font-sans: var(--font-outfit);
 }
 

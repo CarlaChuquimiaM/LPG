@@ -6,15 +6,15 @@ const outfit = Outfit({ variable: "--font-outfit", subsets: ["latin"] });
 
 const SITIO = process.env.NEXT_PUBLIC_SITIO_URL ?? "http://localhost:3000";
 const DESCRIPCION =
-  "Invierte en ganado desde tu casa. Míralo crecer, kilo a kilo, desde la app.";
+  "Invierte en ganado desde tu casa, con seguridad y transparencia: cada paso queda registrado en blockchain.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITIO),
-  title: "Sé ganadero desde tu casa",
+  title: { default: "BovInvest · Sé ganadero desde tu casa", template: "%s · BovInvest" },
   description: DESCRIPCION,
   icons: { icon: "/images/favicon.png", apple: "/images/icon.png" },
   openGraph: {
-    title: "Sé ganadero desde tu casa",
+    title: "BovInvest · Sé ganadero desde tu casa",
     description: DESCRIPCION,
     locale: "es_BO",
     type: "website",

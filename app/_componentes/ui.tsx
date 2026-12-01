@@ -1,85 +1,63 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { ENLACE_APP } from "@/lib/sitio";
 
-export const ENLACE_APP = process.env.NEXT_PUBLIC_ENLACE_APP || "";
+// Clases repetidas del prototipo.
+export const TARJETA =
+  "rounded-[22px] border-[1.5px] border-verde-suave bg-white text-texto shadow-[0_2px_8px_rgba(16,61,43,.05)]";
+export const TARJETA_TINTE = "rounded-3xl border-[1.5px] border-borde-tinte bg-panel-verde text-texto";
+export const PASTILLA = "inline-block rounded-full px-3 py-1 text-[13px] font-bold";
 
-export function BotonDescarga({ claro = false }: { claro?: boolean }) {
-  const base =
-    "inline-flex items-center justify-center rounded-full px-7 py-4 text-base font-semibold transition";
-  const estilo = claro
-    ? "bg-white text-verde hover:bg-verde-suave"
-    : "bg-verde text-white hover:bg-verde-oscuro";
-  if (!ENLACE_APP)
-    return (
-      <span className={`${base} ${estilo} cursor-default opacity-90`}>
-        App muy pronto en Play Store
-      </span>
-    );
+// «Quiero invertir» lleva a la app. Sin enlace todavía, avisa que viene pronto.
+// `menu` = el botón chico verde claro de la barra web.
+export function BotonInvertir({ menu = false, className = "" }: { menu?: boolean; className?: string }) {
+  const tam = menu ? "min-h-12 px-6 text-base" : "min-h-14 px-7 text-lg";
+  const color = menu ? "bg-acento text-verde-oscuro" : "bg-verde text-white";
+  const base = `inline-flex items-center justify-center rounded-full font-bold ${tam} ${color} ${className}`;
+  if (!ENLACE_APP) return <span className={`${base} cursor-default opacity-90`}>App muy pronto</span>;
   return (
-    <a href={ENLACE_APP} className={`${base} ${estilo}`}>
-      Descargar la app
+    <a href={ENLACE_APP} className={`${base} transition ${menu ? "hover:bg-white" : "hover:bg-verde-oscuro"}`}>
+      Quiero invertir
     </a>
   );
 }
 
-export function Seccion({
-  id,
-  titulo,
-  subtitulo,
-  children,
-  fondo = "",
-}: {
-  id: string;
-  titulo: string;
-  subtitulo?: string;
-  children: ReactNode;
-  fondo?: string;
-}) {
-  return (
-    <section id={id} className={`scroll-mt-20 py-20 ${fondo}`}>
-      <div className="mx-auto max-w-6xl px-5">
-        <h2 className="text-3xl font-bold md:text-4xl">{titulo}</h2>
-        {subtitulo && (
-          <p className="mt-3 max-w-2xl text-lg text-texto-suave">{subtitulo}</p>
-        )}
-        <div className="mt-10">{children}</div>
-      </div>
-    </section>
-  );
-}
-
+// Foto que llena su contenedor, con sombreado abajo para leer texto encima.
 export function Foto({
   src,
-  alt,
+  alt = "",
   className = "",
+  sombreado = true,
+  sizes = "(min-width: 768px) 50vw, 100vw",
+  prioridad = false,
+  children,
 }: {
   src: string;
-  alt: string;
+  alt?: string;
   className?: string;
+  sombreado?: boolean;
+  sizes?: string;
+  prioridad?: boolean;
+  children?: ReactNode;
 }) {
   return (
-    <div className={`relative overflow-hidden rounded-3xl ${className}`}>
-      <Image src={src} alt={alt} fill className="object-cover" sizes="(min-width: 768px) 50vw, 100vw" />
+    <div className={`relative overflow-hidden bg-verde-suave ${className}`}>
+      <Image src={src} alt={alt} fill className="object-cover" sizes={sizes} priority={prioridad} />
+      {sombreado && (
+        <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(16,61,43,0)_35%,rgba(16,61,43,.82)_100%)]" />
+      )}
+      {children}
     </div>
   );
 }
 
-export function Dato({ etiqueta, valor }: { etiqueta: string; valor: string }) {
+// Título de sección: 24 px en el celular, 44 px en la web.
+export function Titulo({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <div className="rounded-2xl border border-verde-suave bg-white p-5">
-      <p className="text-sm font-semibold text-texto-suave">{etiqueta}</p>
-      <p className="mt-1 text-2xl font-bold">{valor}</p>
-    </div>
+    <h2 className={`text-2xl font-bold leading-[1.1] md:text-[44px] md:tracking-[-.01em] ${className}`}>{children}</h2>
   );
 }
 
-export function Check({ children }: { children: ReactNode }) {
-  return (
-    <li className="flex items-start gap-3">
-      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-verde text-sm text-white">
-        ✓
-      </span>
-      <span>{children}</span>
-    </li>
-  );
+export function Bajada({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <p className={`mt-2 font-semibold text-texto-suave md:mt-3 md:text-[19px] md:font-normal ${className}`}>{children}</p>;
 }

@@ -1,28 +1,36 @@
-import type { Convocatoria, Pregunta } from "@/lib/api";
+import Image from "next/image";
+import type { ReactNode } from "react";
+export { Seguridad } from "./seguridad";
+import type { Convocatoria } from "@/lib/api";
 import { anioActual, describirEstado } from "@/lib/api";
-import { BotonDescarga, Check, Dato, Foto, Seccion } from "./ui";
+import { BotonDescarga, ENLACE_APP, Foto, Seccion } from "./ui";
 
 const MENU = [
-  ["#asi-funciona", "Así funciona"],
+  ["#asi-funciona", "Cómo se calcula"],
+  ["#seguridad", "Seguridad"],
   ["#ganado", "El ganado"],
   ["#finca", "La finca"],
-  ["#seguridad", "Seguridad"],
-  ["#preguntas", "Preguntas"],
+  ["#condiciones", "Condiciones"],
 ];
+
+const ETIQUETA = "text-sm font-bold uppercase tracking-[0.12em]";
 
 export function Encabezado() {
   return (
-    <header className="sticky top-0 z-20 border-b border-verde-suave/60 bg-fondo/90 backdrop-blur">
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-        <a href="#" className="flex items-center gap-2 font-bold text-verde">
+    <header className="sticky top-0 z-20 bg-verde-oscuro">
+      <nav className="mx-auto flex h-20 max-w-6xl items-center justify-between px-5">
+        <a
+          href="#"
+          className="flex items-center gap-3 text-lg font-bold text-white"
+        >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/icon.png" alt="" className="h-8 w-8 rounded-lg" />
+          <img src="/images/icon.png" alt="" className="h-10 w-10 rounded-xl" />
           Ganadería
         </a>
-        <ul className="hidden gap-6 text-sm font-medium text-texto-suave md:flex">
+        <ul className="hidden gap-8 text-sm font-semibold text-white md:flex">
           {MENU.map(([href, texto]) => (
             <li key={href}>
-              <a href={href} className="hover:text-verde">
+              <a href={href} className="hover:text-acento">
                 {texto}
               </a>
             </li>
@@ -30,7 +38,7 @@ export function Encabezado() {
         </ul>
         <a
           href="#descargar"
-          className="rounded-full bg-verde px-4 py-2 text-sm font-semibold text-white hover:bg-verde-oscuro"
+          className="rounded-full bg-acento px-5 py-3 text-sm font-semibold text-verde-oscuro hover:bg-white"
         >
           Quiero invertir
         </a>
@@ -44,158 +52,377 @@ export function Portada({ c }: { c: Convocatoria }) {
   const tomados = c.cuposTotal - c.cuposDisponibles;
   const pct = e.llena ? 100 : (tomados / c.cuposTotal) * 100;
   return (
-    <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 md:grid-cols-2 md:py-20">
-      <div>
-        <span className="inline-block rounded-full bg-panel-verde px-4 py-1.5 text-sm font-semibold text-verde">
-          Inviertes {c.inviertes}
-        </span>
-        <h1 className="mt-5 text-5xl font-bold leading-tight md:text-6xl">
-          Sé ganadero desde tu casa.
-        </h1>
-        <p className="mt-4 text-xl text-texto-suave">Míralo crecer, kilo a kilo.</p>
-
-        <div className="mt-8 flex items-end gap-3">
-          <span className="text-5xl font-bold text-dorado-texto">{c.rendimiento}</span>
-          <span className="pb-1.5 text-texto-suave">
-            {c.plazo}
-            <br />
-            <small>Estimado casi real</small>
+    <section className="bg-white">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-2 md:py-24">
+        <div>
+          <span className="inline-block rounded-full bg-acento px-4 py-1.5 text-sm font-semibold text-verde-oscuro">
+            {e.pill} · {c.finca}
           </span>
-        </div>
-
-        <div className="mt-8 rounded-3xl border border-verde-suave bg-white p-6">
-          <div className="flex items-center justify-between gap-3">
-            <p className="font-semibold">
-              {e.llena ? "Cupos completos" : `Quedan ${c.cuposDisponibles} de ${c.cuposTotal} cupos`}
-            </p>
-            <span className="rounded-full bg-panel-verde px-3 py-1 text-xs font-semibold text-verde">
-              {e.pill}
-            </span>
-          </div>
-          <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-panel-verde">
-            <div className="h-full rounded-full bg-verde" style={{ width: `${pct}%` }} />
-          </div>
-          <p className="mt-3 text-sm text-texto-suave">
-            {c.finca} · {c.sorteo}
-            {e.abierta && ` · ${c.cierraEn}`}
+          <h1 className="mt-6 text-5xl font-bold leading-none tracking-tight text-texto md:text-[68px]">
+            Sé ganadero desde tu casa.
+          </h1>
+          <p className="mt-5 max-w-lg text-xl text-texto-suave md:text-[21px]">
+            Invierte en un animal de la finca y míralo crecer, kilo a kilo,
+            desde la app.
           </p>
-          {e.nota && <p className="mt-2 text-sm font-semibold text-dorado-texto">{e.nota}</p>}
+
+          <div className="mt-10 grid grid-cols-3 gap-6 border-t border-verde-suave pt-8">
+            <div>
+              <p className="text-4xl font-bold text-verde">{c.rendimiento}</p>
+              <p className="mt-1 text-sm text-texto-suave">
+                Rendimiento estimado
+              </p>
+            </div>
+            <div>
+              <p className="text-4xl font-bold text-texto">{c.plazo}</p>
+              <p className="mt-1 text-sm text-texto-suave">Plazo estimado</p>
+            </div>
+            <div>
+              <p className="text-4xl font-bold text-texto">{c.inviertes}</p>
+              <p className="mt-1 text-sm text-texto-suave">
+                Inversión por cupo
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <BotonDescarga />
+            <a
+              href="#asi-funciona"
+              className="inline-flex min-h-14 items-center justify-center rounded-full border-2 border-verde-suave px-7 text-base font-semibold text-verde hover:bg-panel-verde"
+            >
+              Cómo se calcula
+            </a>
+          </div>
+          <p className="mt-4 text-sm text-texto-suave">
+            Estimado casi real. Los montos son estimados.
+          </p>
         </div>
 
-        <div className="mt-8">
-          <BotonDescarga />
+        <div className="relative">
+          <Foto
+            src="/images/negocio/portada-ganado.jpg"
+            alt="Ganado Nelore de la inversión"
+            className="aspect-[4/5] w-full"
+          />
+          <div className="absolute -bottom-8 left-4 right-4 rounded-3xl border border-verde-suave bg-white p-6 shadow-xl md:-left-9 md:right-auto md:w-[380px]">
+            <div className="flex items-baseline justify-between gap-3">
+              <p className="text-xl font-bold md:text-2xl">
+                {e.llena
+                  ? "Cupos completos"
+                  : `Quedan ${c.cuposDisponibles} de ${c.cuposTotal} cupos`}
+              </p>
+              <span className="shrink-0 text-sm text-texto-suave">
+                {c.sorteo}
+              </span>
+            </div>
+            <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-panel-verde">
+              <div
+                className="h-full rounded-full bg-acento"
+                style={{ width: `${pct}%` }}
+              />
+            </div>
+            <p className="mt-3 text-sm text-texto-suave">
+              {c.finca}
+              {e.abierta && ` · ${c.cierraEn}`}
+            </p>
+            {e.nota && (
+              <p className="mt-2 text-sm font-semibold text-dorado-texto">
+                {e.nota}
+              </p>
+            )}
+          </div>
         </div>
       </div>
-      <Foto
-        src="/images/negocio/portada-ganado.jpg"
-        alt="Ganado Nelore de la inversión"
-        className="aspect-[4/5] w-full"
-      />
     </section>
   );
 }
 
-const PASOS = [
-  ["Descarga la app", "Crea tu cuenta y verifica tu identidad desde el teléfono."],
-  ["Reserva tu cupo", "Firma el contrato y paga. La raza de tu animal sale por sorteo."],
-  ["Míralo crecer", "Sigue el peso, las vacunas y las fotos de tu ganado."],
-  ["Cobra", "Cuando se vende el ganado, cobras por QR o en moneda digital."],
+// El tercer valor indica si el paso lleva a Play Store.
+const PASOS: [string, string, boolean][] = [
+  [
+    "Descarga la app",
+    "Crea tu cuenta y verifica tu identidad desde el teléfono.",
+    true,
+  ],
+  [
+    "Reserva tu cupo",
+    "Firma el contrato y paga. La raza de tu animal sale por sorteo.",
+    true,
+  ],
+  [
+    "Míralo crecer",
+    "Sigue el peso, las vacunas y las fotos de tu ganado.",
+    false,
+  ],
+  [
+    "Cobra",
+    "Cuando se vende el ganado, cobras por QR o en moneda digital.",
+    false,
+  ],
 ];
 
 export function AsiFunciona({ c }: { c: Convocatoria }) {
+  const cobro = c.desglose.find((l) => l.clave === "cobro");
+  const resto = c.desglose.filter((l) => l.clave !== "cobro");
   return (
-    <Seccion
+    <section
       id="asi-funciona"
-      titulo="Así funciona"
-      subtitulo="Tu inversión, paso a paso. Todos los montos son estimados."
+      className="scroll-mt-20 bg-verde-oscuro py-28 text-white"
     >
-      <ol className="grid gap-5 md:grid-cols-4">
-        {PASOS.map(([t, d], i) => (
-          <li key={t} className="rounded-3xl border border-verde-suave bg-white p-6">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-verde font-bold text-white">
-              {i + 1}
-            </span>
-            <h3 className="mt-4 text-lg font-bold">{t}</h3>
-            <p className="mt-1 text-texto-suave">{d}</p>
-          </li>
-        ))}
-      </ol>
+      <div className="mx-auto max-w-6xl px-5">
+        <div className="grid gap-12 md:grid-cols-2 md:items-start">
+          <div>
+            <p className={`${ETIQUETA} text-acento`}>
+              Cómo se calcula tu cobro
+            </p>
+            <h2 className="mt-3 text-4xl font-bold leading-tight md:text-5xl">
+              Así se reparte tu ganancia
+            </h2>
+            <p className="mt-4 max-w-lg text-lg text-verde-suave">
+              Porcentajes estimados. Lo que se reparte es la ganancia de la
+              venta.
+            </p>
 
-      <div className="mt-12 grid items-center gap-6 rounded-3xl border border-verde-suave bg-panel-verde p-8 md:grid-cols-[1fr_auto_1fr]">
-        <div>
-          <p className="font-semibold text-texto-suave">Inviertes</p>
-          <p className="text-4xl font-bold">{c.inviertes}</p>
-        </div>
-        <span className="text-3xl text-verde" aria-hidden>
-          →
-        </span>
-        <div className="md:text-right">
-          <p className="font-semibold text-texto-suave">Cobro estimado</p>
-          <p className="text-4xl font-bold text-verde">{c.cobroEstimado}</p>
-        </div>
-      </div>
-
-      <h3 className="mt-12 text-2xl font-bold">Lo que suma y lo que resta</h3>
-      <ul className="mt-5 grid gap-4 md:grid-cols-2">
-        {c.desglose.map((l) => (
-          <li
-            key={l.clave}
-            className={`flex items-center justify-between gap-4 rounded-2xl border p-5 ${
-              l.signo === "menos" ? "border-dorado/40 bg-[#fbf5e9]" : "border-verde-suave bg-white"
-            }`}
-          >
-            <div className="flex items-center gap-4">
-              <span
-                className={`flex h-10 w-10 items-center justify-center rounded-full text-lg font-bold ${
-                  l.signo === "menos" ? "bg-dorado/20 text-dorado-texto" : "bg-panel-verde text-verde"
-                }`}
-              >
-                {l.signo === "mas" ? "+" : l.signo === "menos" ? "−" : "$"}
-              </span>
-              <div>
-                <p className="font-semibold">{l.nombre}</p>
-                <p className="text-sm text-texto-suave">
-                  {l.resumen}
-                  {l.nota && ` · ${l.nota}`}
-                </p>
+            <div className="mt-9 flex flex-col gap-3">
+              <div className="flex justify-between text-sm text-verde-suave">
+                <span>70 % para ti</span>
+                <span>30 % comisión</span>
               </div>
+              <div className="flex h-3.5 overflow-hidden rounded-full bg-[#2B5A44]">
+                <div className="h-full w-[70%] bg-acento" />
+                <div className="h-full w-[30%] bg-dorado" />
+              </div>
+              <p className="text-sm text-verde-suave">
+                La comisión de 30 % solo se aplica si hay ganancia.
+              </p>
             </div>
-            <p className="font-bold">{l.monto}</p>
-          </li>
-        ))}
-      </ul>
-    </Seccion>
+
+            <p className="mt-8 text-base">
+              <b>Cómo cobras:</b> QR bancario o USDT. Tú eliges.
+            </p>
+          </div>
+
+          <div className="rounded-[28px] border border-[#2B5A44] bg-[#1B4A37] p-5 md:p-8">
+            <ul>
+              {resto.map((l) => (
+                <li
+                  key={l.clave}
+                  className="flex items-center justify-between gap-4 border-t border-[#2B5A44] py-4 first:border-t-0"
+                >
+                  <div>
+                    <p className="text-lg font-bold">{l.nombre}</p>
+                    <p className="text-sm text-verde-suave">
+                      {l.resumen}
+                      {l.nota && ` · ${l.nota}`}
+                    </p>
+                  </div>
+                  <p className="shrink-0 text-lg font-bold">{l.etiqueta}</p>
+                </li>
+              ))}
+            </ul>
+            {cobro && (
+              <div className="mt-3 flex items-center justify-between gap-4 rounded-2xl bg-acento p-5 text-verde-oscuro">
+                <div>
+                  <p className="text-lg font-bold">{cobro.nombre}</p>
+                  <p className="text-sm">{cobro.resumen}</p>
+                </div>
+                <p className="text-3xl font-bold">{cobro.etiqueta}</p>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <ol className="mt-16 grid gap-5 md:grid-cols-4">
+          {PASOS.map(([t, d, conEnlace], i) => {
+            const clase =
+              "block h-full rounded-3xl border border-verde-suave bg-white p-6 text-texto";
+            const contenido = (
+              <>
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-verde font-bold text-white">
+                  {i + 1}
+                </span>
+                <h3 className="mt-4 text-lg font-bold">{t}</h3>
+                <p className="mt-1 text-texto-suave">{d}</p>
+              </>
+            );
+            return (
+              <li key={t}>
+                {conEnlace && ENLACE_APP ? (
+                  <a href={ENLACE_APP} className={clase}>
+                    {contenido}
+                  </a>
+                ) : (
+                  <div className={clase}>{contenido}</div>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    </section>
   );
 }
 
-export function Ganado({ c }: { c: Convocatoria }) {
+// Vaca plana en SVG, como en el prototipo.
+function Vaca({ nombre, cuerpo }: { nombre: string; cuerpo: string }) {
   return (
-    <Seccion id="ganado" titulo="El ganado" fondo="bg-white">
-      <div className="grid items-center gap-10 md:grid-cols-2">
-        <Foto src="/images/negocio/toro.jpg" alt="Toro de la finca" className="aspect-square w-full" />
+    <div className="flex flex-col items-center gap-1.5">
+      <svg width="150" height="103" viewBox="0 0 160 110" aria-hidden="true">
+        <rect x="42" y="78" width="11" height="26" rx="5" fill="#103D2B" />
+        <rect x="62" y="78" width="11" height="26" rx="5" fill="#103D2B" />
+        <rect x="98" y="78" width="11" height="26" rx="5" fill="#103D2B" />
+        <rect x="118" y="78" width="11" height="26" rx="5" fill="#103D2B" />
+        <path
+          d="M30 52 Q20 62 24 84"
+          stroke="#103D2B"
+          strokeWidth="3"
+          fill="none"
+          strokeLinecap="round"
+        />
+        <ellipse
+          cx="80"
+          cy="66"
+          rx="48"
+          ry="26"
+          fill={cuerpo}
+          stroke="#103D2B"
+          strokeWidth="3"
+        />
+        <ellipse
+          cx="112"
+          cy="46"
+          rx="12"
+          ry="10"
+          fill={cuerpo}
+          stroke="#103D2B"
+          strokeWidth="3"
+        />
+        <ellipse
+          cx="124"
+          cy="52"
+          rx="16"
+          ry="14"
+          fill={cuerpo}
+          stroke="#103D2B"
+          strokeWidth="3"
+        />
+        <ellipse
+          cx="136"
+          cy="62"
+          rx="9"
+          ry="7"
+          fill="#D7E6CF"
+          stroke="#103D2B"
+          strokeWidth="2"
+        />
+        <path
+          d="M122 40 Q124 32 131 33"
+          stroke="#103D2B"
+          strokeWidth="3"
+          fill="none"
+          strokeLinecap="round"
+        />
+        <circle cx="128" cy="48" r="2.2" fill="#103D2B" />
+        <ellipse
+          cx="88"
+          cy="90"
+          rx="7"
+          ry="4"
+          fill="#D7E6CF"
+          stroke="#103D2B"
+          strokeWidth="2"
+        />
+        <circle cx="66" cy="60" r="6" fill="#D7E6CF" />
+        <circle cx="90" cy="72" r="4" fill="#D7E6CF" />
+      </svg>
+      <b className="text-base">{nombre}</b>
+    </div>
+  );
+}
+
+const CUERPOS = ["#FFFFFF", "#2F4A3B", "#B9C9BE"];
+
+export function Ganado({ c }: { c: Convocatoria }) {
+  const rasgos = [
+    "Origen controlado",
+    "Solo lo autorizado",
+    "Tiempo mínimo",
+    "Expediente completo",
+  ];
+  return (
+    <section
+      id="ganado"
+      className="scroll-mt-20 bg-verde-oscuro py-28 text-white"
+    >
+      <div className="mx-auto grid max-w-6xl items-center gap-16 px-5 md:grid-cols-2">
+        <div className="relative h-[620px] overflow-hidden rounded-[28px]">
+          <Image
+            src="/images/negocio/toro.jpg"
+            alt="Toro de la finca"
+            fill
+            className="object-cover"
+            sizes="(min-width: 768px) 50vw, 100vw"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-verde-oscuro/80 to-transparent" />
+          <span className="absolute left-6 top-6 rounded-full bg-white px-3.5 py-1.5 text-sm font-bold text-texto">
+            Apto para exportación
+          </span>
+          <b className="absolute bottom-7 left-7 text-3xl">Toros de engorde</b>
+        </div>
+
         <div>
-          <div className="grid grid-cols-2 gap-4">
-            <Dato etiqueta="Sexo" valor={c.ganado.sexo} />
-            <Dato etiqueta="Edad" valor={c.ganado.edad} />
-            <Dato etiqueta="Peso (kg)" valor={c.ganado.peso} />
-            <Dato etiqueta="Ganancia de peso" valor="3 kg / día" />
+          <p className={`${ETIQUETA} text-acento`}>El ganado</p>
+          <h2 className="mt-3 text-4xl font-bold leading-tight">
+            {c.ganado.sexo} de {c.ganado.edad}, con peso estimado de{" "}
+            {c.ganado.peso} kg.
+          </h2>
+
+          <div className="mt-9 grid grid-cols-3 gap-4 text-texto">
+            <div className="rounded-3xl bg-panel-verde p-5 text-center">
+              <span className="text-sm text-texto-suave">Sexo</span>
+              <b className="mt-1 block text-2xl">{c.ganado.sexo}</b>
+            </div>
+            <div className="rounded-3xl bg-panel-verde p-5 text-center">
+              <span className="text-sm text-texto-suave">Edad</span>
+              <b className="mt-1 block text-2xl">{c.ganado.edad}</b>
+            </div>
+            <div className="rounded-3xl bg-panel-verde p-5 text-center">
+              <span className="text-sm text-texto-suave">kg estimado</span>
+              <b className="mt-1 block text-2xl">{c.ganado.peso}</b>
+            </div>
           </div>
-          <div className="mt-6 rounded-3xl bg-panel-verde p-6">
-            <p className="font-semibold">Razas de esta convocatoria</p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {c.razas.map((r) => (
-                <span key={r} className="rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-verde">
-                  {r}
-                </span>
+
+          <div className="mt-5 rounded-3xl bg-panel-verde p-6 text-texto">
+            <div className="flex items-center justify-between">
+              <b className="text-xl">Razas</b>
+              <span className="rounded-full bg-dorado px-3.5 py-1.5 text-sm font-bold text-texto">
+                Por sorteo
+              </span>
+            </div>
+            <div className="mt-5 flex flex-wrap items-end justify-around gap-6">
+              {c.razas.map((r, i) => (
+                <Vaca key={r} nombre={r} cuerpo={CUERPOS[i % CUERPOS.length]} />
               ))}
             </div>
-            <p className="mt-3 text-sm text-texto-suave">
-              No eliges la raza: tu animal sale por sorteo.
+            <p className="mt-4 text-texto-suave">
+              No eliges la raza. Tu animal sale por sorteo.
             </p>
           </div>
+
+          <ul className="mt-6 grid grid-cols-2 gap-3">
+            {rasgos.map((r) => (
+              <li key={r} className="flex items-center gap-3 font-semibold">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-acento">
+                  ✓
+                </span>
+                {r}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-    </Seccion>
+    </section>
   );
 }
 
@@ -204,18 +431,25 @@ export function Finca({ c }: { c: Convocatoria }) {
     ? `https://www.google.com/maps?q=${c.mapa.latitud},${c.mapa.longitud}`
     : null;
   return (
-    <Seccion id="finca" titulo={c.finca} subtitulo={c.ubicacion}>
-      <div className="grid gap-10 md:grid-cols-2">
-        <div>
-          <Foto src="/images/negocio/finca.jpg" alt={`Vista de ${c.finca}`} className="aspect-[4/3] w-full" />
-          <div className="mt-4 flex flex-wrap gap-2">
+    <section id="finca" className="scroll-mt-20 bg-white py-28">
+      <div className="mx-auto grid max-w-6xl gap-16 px-5 md:grid-cols-[1.15fr_1fr]">
+        <div className="relative min-h-[560px] overflow-hidden rounded-[28px]">
+          <Image
+            src="/images/negocio/finca.jpg"
+            alt={`Vista de ${c.finca}`}
+            fill
+            className="object-cover"
+            sizes="(min-width: 768px) 55vw, 100vw"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-verde-oscuro/80 to-transparent" />
+          <div className="absolute left-6 top-6 flex flex-wrap gap-2">
             {c.estado !== "fincaNoHabilitada" && (
-              <span className="rounded-full bg-panel-verde px-4 py-1.5 text-sm font-semibold text-verde">
+              <span className="rounded-full bg-white px-3.5 py-1.5 text-sm font-bold text-verde">
                 Finca habilitada
               </span>
             )}
             {c.exportacion && (
-              <span className="rounded-full bg-dorado/20 px-4 py-1.5 text-sm font-semibold text-dorado-texto">
+              <span className="rounded-full bg-white px-3.5 py-1.5 text-sm font-bold text-texto">
                 Apto para exportación
               </span>
             )}
@@ -224,132 +458,116 @@ export function Finca({ c }: { c: Convocatoria }) {
                 href={mapa}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full border-2 border-verde px-4 py-1 text-sm font-semibold text-verde hover:bg-panel-verde"
+                className="rounded-full border-2 border-white px-3.5 py-1 text-sm font-bold text-white hover:bg-white/10"
               >
                 Ver mapa
               </a>
             )}
           </div>
+          <div className="absolute bottom-7 left-7 text-white">
+            <b className="block text-3xl leading-tight">{c.finca}</b>
+            <span className="text-base text-verde-suave">{c.ubicacion}</span>
+          </div>
         </div>
-        <div>
-          <h3 className="text-xl font-bold">Documentos de la finca</h3>
-          <ul className="mt-5 grid gap-3">
-            {c.documentos.map((d) => (
-              <Check key={d}>{d}</Check>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </Seccion>
-  );
-}
 
-const RIESGOS = [
-  ["Muere", "Recibes al menos el 85 % de lo que costó."],
-  ["Lo roban", "Recibes el 100 %."],
-  ["Se pierde", "Recibes el 100 %."],
-  ["Se enferma", "El gestor cubre los gastos del tratamiento."],
-];
+        <div className="flex flex-col gap-5">
+          <p className={`${ETIQUETA} text-verde`}>La finca y la garantía</p>
+          <h2 className="text-4xl font-bold leading-tight text-texto">
+            Una finca habilitada, con garantía y contacto directo.
+          </h2>
 
-export function Seguridad({ c }: { c: Convocatoria }) {
-  return (
-    <Seccion
-      id="seguridad"
-      titulo="Seguridad del ganado"
-      subtitulo="Si algo le pasa a tu animal, estás cubierto."
-      fondo="bg-white"
-    >
-      <div className="grid gap-10 md:grid-cols-2">
-        <ul className="grid gap-4">
-          {RIESGOS.map(([t, d]) => (
-            <li key={t} className="flex items-center gap-4 rounded-2xl border border-verde-suave p-5">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-panel-verde text-verde">
-                🛡
-              </span>
-              <div>
-                <p className="font-bold">Si {t.toLowerCase()}</p>
-                <p className="text-texto-suave">{d}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <div className="flex flex-col gap-4">
-          <Foto src="/images/negocio/video-seguridad.jpg" alt="Control del ganado en la finca" className="aspect-video w-full" />
-          <p className="text-texto-suave">
-            El gestor de la finca deja una garantía de {c.garantia}. Cada problema se registra con
-            evidencia y puedes verlo desde la app.
-          </p>
-        </div>
-      </div>
-    </Seccion>
-  );
-}
+          <div className="flex flex-col gap-2 rounded-3xl bg-panel-verde p-7 text-texto">
+            <span className="text-sm text-texto-suave">
+              Garantía de la finca
+            </span>
+            <b className="text-3xl text-verde">{c.garantia}</b>
+            <span className="text-sm text-texto-suave">
+              Si hay un problema, se te devuelve la inversión.
+            </span>
+          </div>
 
-export function Preguntas({ preguntas }: { preguntas: Pregunta[] }) {
-  return (
-    <Seccion id="preguntas" titulo="Preguntas frecuentes">
-      <div className="grid gap-3">
-        {preguntas.map((p) => (
-          <details key={p.pregunta} className="group rounded-2xl border border-verde-suave bg-white p-5">
-            <summary className="flex cursor-pointer list-none items-center justify-between font-semibold">
-              {p.pregunta}
-              <span className="text-verde transition group-open:rotate-45">+</span>
-            </summary>
-            <p className="mt-3 text-texto-suave">{p.respuesta}</p>
-          </details>
-        ))}
-      </div>
-    </Seccion>
-  );
-}
+          <div className="flex flex-col gap-3 rounded-3xl border border-verde-suave p-6 text-texto">
+            <div className="flex justify-between">
+              <span className="text-texto-suave">Teléfono</span>
+              <b>{c.contacto.telefono}</b>
+            </div>
+            <div className="flex justify-between border-t border-verde-suave pt-3">
+              <span className="text-texto-suave">WhatsApp</span>
+              <b>{c.contacto.whatsapp}</b>
+            </div>
+            <div className="flex justify-between border-t border-verde-suave pt-3">
+              <span className="text-texto-suave">Correo</span>
+              <b>{c.contacto.correo}</b>
+            </div>
+          </div>
 
-export function Descargar() {
-  return (
-    <section id="descargar" className="scroll-mt-20 px-5 py-20">
-      <div className="mx-auto max-w-6xl rounded-[2rem] bg-verde px-8 py-14 text-center text-white">
-        <h2 className="text-3xl font-bold md:text-4xl">Empieza a invertir desde tu teléfono</h2>
-        <p className="mx-auto mt-3 max-w-xl text-white/80">
-          El registro, el pago y el seguimiento de tu ganado se hacen en la app.
-        </p>
-        <div className="mt-8">
-          <BotonDescarga claro />
+          <div className="rounded-3xl border border-verde-suave p-6 text-texto">
+            <b className="text-lg">
+              {c.documentos.length} documentos que podrás ver
+            </b>
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 font-semibold">
+              {c.documentos.map((d) => (
+                <li key={d}>✓ {d}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-export async function Pie({ c }: { c: Convocatoria }) {
-  const anio = await anioActual();
+const CONDICIONES = [
+  [
+    "Cómo funciona",
+    "Compras cupos. Al confirmarse tu pago, recibes tu contrato firmado. Se compra, engorda y vende el ganado.",
+  ],
+  ["Cuándo cobras", "Después de la venta. Eliges Bs o USDT."],
+  ["Si no se llenan los cupos", "Te devolvemos tu dinero en máximo 5 días."],
+  [
+    "Riesgos",
+    "El ganado puede enfermar, perderse o morir. Tu ganancia es una estimación: puede ser menor o no haber. [Detalle por confirmar]",
+  ],
+  [
+    "Retirar tu ganado",
+    "Debes estar en la finca. Cuenta como venta: pagas la comisión y los gastos hasta ese día. El pago es fuera de la app.",
+  ],
+  [
+    "Control",
+    "Todo queda en la bitácora. Si algo está mal, puedes impugnar en 10 días. Una vez por registro.",
+  ],
+];
+
+export function Condiciones() {
   return (
-    <footer className="border-t border-verde-suave py-10 text-sm text-texto-suave">
-      <div className="mx-auto grid max-w-6xl gap-6 px-5 md:grid-cols-2">
-        <div>
-          <p className="font-semibold text-texto">Contacto</p>
-          <p className="mt-2">Teléfono: {c.contacto.telefono}</p>
-          <p>
-            WhatsApp:{" "}
-            <a
-              className="text-verde hover:underline"
-              href={`https://wa.me/${c.contacto.whatsapp.replace(/\D/g, "")}`}
-            >
-              {c.contacto.whatsapp}
-            </a>
-          </p>
-          <p>
-            Correo:{" "}
-            <a className="text-verde hover:underline" href={`mailto:${c.contacto.correo}`}>
-              {c.contacto.correo}
-            </a>
-          </p>
+    <section
+      id="condiciones"
+      className="scroll-mt-20 bg-verde-oscuro py-28 text-white"
+    >
+      <div className="mx-auto max-w-6xl px-5">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className={`${ETIQUETA} text-acento`}>Condiciones</p>
+            <h2 className="mt-3 text-4xl font-bold leading-tight md:text-5xl">
+              Lo que necesitas saber antes de invertir.
+            </h2>
+          </div>
+          <span className="rounded-full bg-alerta-fondo px-4 py-1.5 text-sm font-bold text-texto">
+            Borrador · por validar
+          </span>
         </div>
-        {/* [por confirmar] Texto legal: pendiente de revisión. */}
-        <p className="md:text-right">
-          Los rendimientos y montos son estimados y no están garantizados. Dependen del peso final y
-          del precio de venta del ganado. Lee el contrato antes de invertir.
-          <br />© {anio}
-        </p>
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
+          {CONDICIONES.map(([t, d]) => (
+            <div
+              key={t}
+              className="rounded-3xl border border-[#2B5A44] bg-[#1B4A37] p-7"
+            >
+              <b className="text-xl">{t}</b>
+              <p className="mt-3 text-verde-suave">{d}</p>
+            </div>
+          ))}
+        </div>
       </div>
-    </footer>
+    </section>
   );
 }

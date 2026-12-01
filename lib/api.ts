@@ -6,7 +6,6 @@
 import { cacheLife } from "next/cache";
 
 import convocatoriaFalsa from "@/datos-falsos/convocatoria.json";
-import preguntasFalsas from "@/datos-falsos/preguntas.json";
 
 export type EstadoConvocatoria =
   | "conCupos"
@@ -46,10 +45,14 @@ export type Convocatoria = {
   garantia: string;
   documentos: string[];
   razas: string[];
-  ganado: { sexo: string; edad: string; peso: string };
+  ganado: { descripcion: string; sexo: string; edad: string; peso: string };
+  // Rutas dentro de public/ (o URLs completas cuando las mande el backend).
+  fotos: { portada: string; ganado: string; finca: string };
+  videos: { asiFunciona: Video; seguridad: Video };
 };
 
-export type Pregunta = { pregunta: string; respuesta: string };
+// `url` null = todavía no hay video: se muestra solo la portada, sin botón de reproducir.
+export type Video = { url: string | null; duracion: string; portada: string };
 
 const API_URL = process.env.API_URL;
 
@@ -68,10 +71,6 @@ export function obtenerConvocatoria() {
     "/convocatorias/actual/ficha",
     convocatoriaFalsa as Convocatoria,
   );
-}
-
-export function obtenerPreguntas() {
-  return pedir<Pregunta[]>("/sitio/preguntas", preguntasFalsas);
 }
 
 // Mismos textos que la App 1 (src/lib/negocio/convocatoria.ts, describirEstado).
