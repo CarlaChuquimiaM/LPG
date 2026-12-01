@@ -23,12 +23,12 @@ export function Finca({ c }: { c: Convocatoria }) {
   return (
     <section id="finca" className="scroll-mt-[84px] px-5 py-4 md:px-0 md:py-24">
       <div className="mx-auto grid max-w-[1200px] gap-3.5 md:grid-cols-[1.15fr_1fr] md:gap-x-[72px] md:gap-y-5 md:px-10">
-        <Titulo className="md:col-start-2 md:row-start-1">Sobre la finca y su garantía</Titulo>
+        <Titulo className="md:col-span-2 md:row-start-1 md:mb-5">Sobre la finca y su garantía</Titulo>
 
         <Foto
           src={c.fotos.finca}
           alt={c.finca}
-          className="h-[249px] rounded-[26px] md:col-start-1 md:row-span-2 md:row-start-1 md:h-[600px] md:rounded-[28px]"
+          className="h-[249px] rounded-[26px] md:col-start-1 md:row-start-2 md:h-[480px] md:rounded-[28px]"
         >
           {c.mapa && (
             <a
@@ -46,7 +46,7 @@ export function Finca({ c }: { c: Convocatoria }) {
           </div>
         </Foto>
 
-        <div className="flex flex-col gap-3.5 md:col-start-2 md:row-start-2 md:gap-5">
+        <div className="flex flex-col gap-3.5 md:col-start-2 md:row-start-2 md:gap-5 md:self-center">
           <div className={`${TARJETA_TINTE} flex items-center gap-3.5 px-4 py-3.5 md:gap-5 md:rounded-[22px] md:px-[26px] md:py-6`}>
             <IconoRedondo nombre="escudoCheck" tam={32} clase="h-[62px] w-[62px] bg-verde text-white md:h-[68px] md:w-[68px]" />
             <div className="flex flex-col leading-[1.15] md:leading-[1.2]">

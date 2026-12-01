@@ -66,7 +66,7 @@ export function Seguridad({ c }: { c: Convocatoria }) {
       className="scroll-mt-[84px] px-5 py-4 md:px-0 md:py-16"
     >
       <div className="mx-auto grid max-w-[1200px] items-center gap-3.5 md:grid-cols-[1.1fr_1fr] md:gap-x-[72px] md:gap-y-0 md:px-10">
-        <div className="md:col-start-2 md:row-start-1 md:self-end">
+        <div className="md:col-span-2 md:row-start-1 md:mb-10">
           <Titulo className="md:text-4xl">
             Por qué es más seguro que otros
           </Titulo>
@@ -76,11 +76,11 @@ export function Seguridad({ c }: { c: Convocatoria }) {
         <Video
           video={c.videos.seguridad}
           titulo="Seguridad"
-          className="mb-2 h-[190px] rounded-[22px] md:col-start-1 md:row-span-2 md:row-start-1 md:mb-0 md:h-[440px] md:rounded-[28px] md:shadow-[0_14px_36px_rgba(16,61,43,.16)]"
+          className="mb-2 h-[190px] rounded-[22px] md:col-start-1 md:row-start-2 md:mb-0 md:h-[440px] md:rounded-[28px] md:shadow-[0_14px_36px_rgba(16,61,43,.16)]"
         />
 
-        <div className="md:col-start-2 md:row-start-2 md:self-start">
-          <ul className="border-t border-linea-media md:mt-6 md:border-verde-suave">
+        <div className="md:col-start-2 md:row-start-2">
+          <ul className="border-t border-linea-media md:border-verde-suave">
             {FILAS.map((f) => (
               <li
                 key={f.icono}

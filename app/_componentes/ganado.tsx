@@ -24,7 +24,7 @@ export function Ganado({ c }: { c: Convocatoria }) {
   return (
     <section id="ganado" className="scroll-mt-[84px] px-5 py-4 md:bg-verde-oscuro md:px-0 md:py-24 md:text-white">
       <div className="mx-auto grid max-w-[1200px] gap-3.5 md:grid-cols-2 md:gap-x-[72px] md:gap-y-0 md:px-10">
-        <div className="md:col-start-2 md:row-start-1 md:self-end">
+        <div className="md:col-span-2 md:row-start-1 md:mb-10">
           <span className="hidden text-sm font-bold uppercase tracking-[.12em] text-acento md:block">El ganado</span>
           <Titulo className="md:mt-2.5">Ganado en la finca</Titulo>
           <Bajada className="md:text-verde-suave">
@@ -35,7 +35,7 @@ export function Ganado({ c }: { c: Convocatoria }) {
         <Foto
           src={c.fotos.ganado}
           alt="Toro de engorde"
-          className="h-[300px] rounded-[26px] md:col-start-1 md:row-span-2 md:row-start-1 md:h-[640px] md:rounded-[28px] md:[&>span]:hidden"
+          className="h-[300px] rounded-[26px] md:col-start-2 md:row-start-2 md:h-[500px] md:rounded-[28px] md:[&>span]:hidden"
         >
           {c.exportacion && (
             <span className={`${PASTILLA} absolute left-3.5 top-3.5 bg-white text-texto md:hidden`}>
@@ -44,7 +44,7 @@ export function Ganado({ c }: { c: Convocatoria }) {
           )}
         </Foto>
 
-        <div className="flex flex-col gap-3.5 text-texto md:col-start-2 md:row-start-2 md:mt-8 md:gap-4 md:self-start">
+        <div className="flex flex-col gap-3.5 text-texto md:col-start-1 md:row-start-2 md:gap-4 md:self-center">
           <ul className={`${TARJETA} grid grid-cols-3 rounded-3xl py-3 md:gap-3 md:border-0 md:bg-transparent md:py-0 md:shadow-none`}>
             {datos.map((d, i) => (
               <li

@@ -12,13 +12,29 @@ export const PASTILLA = "inline-block rounded-full px-3 py-1 text-[13px] font-bo
 // `menu` = el botón chico verde claro de la barra web.
 export function BotonInvertir({ menu = false, className = "" }: { menu?: boolean; className?: string }) {
   const tam = menu ? "min-h-12 px-6 text-base" : "min-h-14 px-7 text-lg";
-  const color = menu ? "bg-acento text-verde-oscuro" : "bg-verde text-white";
-  const base = `inline-flex items-center justify-center rounded-full font-bold ${tam} ${color} ${className}`;
-  if (!ENLACE_APP) return <span className={`${base} cursor-default opacity-90`}>App muy pronto</span>;
+  const base = `inline-flex items-center justify-center rounded-full font-bold ${tam} ${className}`;
+  if (!ENLACE_APP) return <AppMuyPronto menu={menu} base={base} />;
+  const color = menu ? "bg-acento text-verde-oscuro hover:bg-white" : "bg-verde text-white hover:bg-verde-oscuro";
   return (
-    <a href={ENLACE_APP} className={`${base} transition ${menu ? "hover:bg-white" : "hover:bg-verde-oscuro"}`}>
+    <a href={ENLACE_APP} className={`${base} ${color} transition`}>
       Quiero invertir
     </a>
+  );
+}
+
+// Aviso, no botón: borde punteado y un punto que late, para que no parezca algo que se puede tocar.
+function AppMuyPronto({ menu, base }: { menu: boolean; base: string }) {
+  const color = menu
+    ? "border-acento/60 text-acento"
+    : "border-verde/40 bg-panel-verde text-verde";
+  return (
+    <span className={`${base} cursor-default gap-2.5 border-2 border-dashed ${color}`}>
+      <span aria-hidden="true" className="relative flex h-2.5 w-2.5">
+        <span className="absolute inset-0 animate-ping rounded-full bg-acento opacity-75 motion-reduce:hidden" />
+        <span className="relative h-2.5 w-2.5 rounded-full bg-acento" />
+      </span>
+      App muy pronto
+    </span>
   );
 }
 
