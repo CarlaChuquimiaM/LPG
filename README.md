@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BovInvest · Web
 
-## Getting Started
+Página pública de BovInvest para atraer inversores. Muestra la convocatoria abierta (rendimiento, cupos, ganado, finca y garantía), explica cómo funciona y lleva a descargar la app. El registro, el pago y el seguimiento del ganado están en la app del teléfono, no en la web.
 
-First, run the development server:
+- **Web:** una sola página con todas las secciones.
+- **Celular:** una portada con 4 recuadros que abren `/como-funciona`, `/seguridad`, `/ganado` y `/finca`.
+
+Hecha con Next.js 16, React 19 y Tailwind CSS 4.
+
+## Cómo correrla
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
+cp .env.example .env.local
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Variables de entorno
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Para qué |
+|---|---|
+| `API_URL` | Dirección del backend. Si no está definida, la web usa `datos-falsos/convocatoria.json`. |
+| `NEXT_PUBLIC_ENLACE_APP` | Enlace de descarga de la app. Si está vacío, el botón muestra «App muy pronto». |
+| `NEXT_PUBLIC_SITIO_URL` | Dominio público, para el sitemap y la vista previa al compartir. |
 
-## Learn More
+Para probar con el endpoint falso de `app/api/`, pon `API_URL=http://localhost:3000/api`.
 
-To learn more about Next.js, take a look at the following resources:
+## Comandos
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Comando | Para qué |
+|---|---|
+| `pnpm dev` | Servidor de desarrollo |
+| `pnpm build` · `pnpm start` | Compilar y correr en modo producción |
+| `pnpm lint` | Lint |
+| `pnpm exec tsc --noEmit` | Verificar tipos |
+| `pnpm test` | Pruebas unitarias y de integración |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Pruebas
 
-## Deploy on Vercel
+Se usan Vitest y Testing Library.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `pruebas/unitarias/` y `pruebas/integracion/`: las pruebas.
+- `pruebas/matriz/CON/MATRIZ.md`: la matriz de casos. Cada prueba se titula `CON-NN - Escenario`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Carpetas
+
+| Ruta | Contenido |
+|---|---|
+| `app/` | Páginas, rutas del celular y endpoint falso (`app/api/`) |
+| `app/_componentes/` | Secciones y piezas de la página |
+| `lib/api.ts` | Datos de la convocatoria (JSON falso o backend) |
+| `lib/sitio.ts` | Datos fijos: marca, redes y secciones |
+| `datos-falsos/` | Convocatoria de ejemplo |
+| `public/images/`, `public/videos/` | Fotos y videos |
+
+## Pendiente
+
+- Endpoint público de la convocatoria en el backend.
+- Enlaces reales de las redes (`lib/sitio.ts`).
+- Revisión legal de los textos de rendimiento.
+- Dominio.
